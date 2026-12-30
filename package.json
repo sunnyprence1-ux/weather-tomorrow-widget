@@ -1,0 +1,36 @@
+{
+  "name": "weather-tomorrow-widget",
+  "version": "1.0.0",
+  "description": "Zero-dependency local-IANA-timezone tomorrow weather forecast parser, NOAA sunrise/sunset math, comfort calculator, and embeddable Web Component (<weather-tomorrow-card>) for Weather Tomorrow.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./card": "./dist/weather-tomorrow-card.js"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "weather",
+    "weather-tomorrow",
+    "weather-widget",
+    "web-component",
+    "iana-timezone",
+    "met-no",
+    "noaa-sunrise",
+    "dew-point",
+    "wind-chill",
+    "heat-index"
+  ],
+  "author": "Sarita Thakur <editorial@weathertomorrow.me>",
+  "license": "MIT",
+  "homepage": "https://weathertomorrow.me",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sunnyprence1-ux/weather-tomorrow-widget.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sunnyprence1-ux/weather-tomorrow-widget/issues"
+  }
+}

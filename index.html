@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Embeddable Tomorrow Weather Widget — Weather Tomorrow</title>
+  <meta name="description" content="Generate a lightweight, zero-dependency, MIT-licensed HTML tomorrow weather widget for any city using local IANA timezones and MET Norway CC BY 4.0 data." />
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; margin: 1.25rem 0; }
+    label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; font-weight: 600; }
+    select, button { padding: 0.55rem 0.7rem; font-size: 0.95rem; border-radius: 8px; border: 1px solid #cbd5e1; }
+    pre { padding: 1rem; border-radius: 10px; border: 1px solid #cbd5e1; overflow-x: auto; font-size: 0.85rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <h1>Free Embeddable Tomorrow Weather Widget</h1>
+  <p>Pick a city, temperature scale, and card theme to copy an instant, ad-free MIT Web Component (<code>&lt;weather-tomorrow-card&gt;</code>) powered by MET Norway (CC BY 4.0) and <a href="https://weathertomorrow.me/">Weather Tomorrow</a>.</p>
+
+  <div class="grid">
+    <label>City
+      <select id="city">
+        <option value="delhi|india|Delhi|28.6139|77.209|Asia/Kolkata|metric">Delhi, India</option>
+        <option value="mumbai|india|Mumbai|19.076|72.8777|Asia/Kolkata|metric">Mumbai, India</option>
+        <option value="manali|india|Manali|32.2432|77.1892|Asia/Kolkata|metric">Manali, India</option>
+        <option value="goa|india|Goa|15.2993|74.124|Asia/Kolkata|metric">Goa, India</option>
+        <option value="singapore|singapore|Singapore|1.3521|103.8198|Asia/Singapore|metric">Singapore</option>
+        <option value="london|united-kingdom|London|51.5072|-0.1276|Europe/London|metric">London, UK</option>
+        <option value="paris|france|Paris|48.8566|2.3522|Europe/Paris|metric">Paris, France</option>
+        <option value="new-york|united-states|New York|40.7128|-74.006|America/New_York|imperial">New York, USA</option>
+        <option value="tokyo|japan|Tokyo|35.6762|139.6503|Asia/Tokyo|metric">Tokyo, Japan</option>
+        <option value="dubai|united-arab-emirates|Dubai|25.2048|55.2708|Asia/Dubai|metric">Dubai, UAE</option>
+      </select>
+    </label>
+    <label>Units
+      <select id="unit">
+        <option value="metric">Celsius &amp; km/h (°C)</option>
+        <option value="imperial">Fahrenheit &amp; mph (°F)</option>
+      </select>
+    </label>
+    <label>Theme
+      <select id="theme">
+        <option value="light">Light Card</option>
+        <option value="dark">Dark Card</option>
+      </select>
+    </label>
+  </div>
+
+  <h2>Live Preview</h2>
+  <div id="preview"></div>
+
+  <h2>Embed Code</h2>
+  <pre id="code"></pre>
+
+  <div class="links">
+    <a href="https://weathertomorrow.me/">Homepage Forecast</a>
+    <a href="https://weathertomorrow.me/what-to-wear">What to Wear Calculator</a>
+    <a href="https://weathertomorrow.me/uv-index-tomorrow">UV Index Tomorrow</a>
+    <a href="https://weathertomorrow.me/compare">Compare Two Cities</a>
+    <a href="https://github.com/sunnyprence1-ux/weather-tomorrow-widget">GitHub Source (MIT)</a>
+  </div>
+
+  <script type="module" src="./dist/weather-tomorrow-card.js"></script>
+  <script>
+    const citySel = document.getElementById("city");
+    const unitSel = document.getElementById("unit");
+    const themeSel = document.getElementById("theme");
+    const preview = document.getElementById("preview");
+    const code = document.getElementById("code");
+    const cdn = "https://cdn.jsdelivr.net/gh/sunnyprence1-ux/weather-tomorrow-widget@main/dist/weather-tomorrow-card.js";
+
+    function update() {
+      const [city, country, name, lat, lon, tz] = citySel.value.split("|");
+      const unit = unitSel.value;
+      const theme = themeSel.value;
+      const tag = `<weather-tomorrow-card city="${city}" country="${country}" name="${name}" lat="${lat}" lon="${lon}" timezone="${tz}" theme="${theme}" unit="${unit}"></weather-tomorrow-card>`;
+      preview.innerHTML = tag;
+      code.textContent = `${tag}\n<script type="module" src="${cdn}"></` + `script>`;
+    }
+    citySel.addEventListener("change", update);
+    unitSel.addEventListener("change", update);
+    themeSel.addEventListener("change", update);
+    update();
+  </script>
+</body>
+</html>
