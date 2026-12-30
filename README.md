@@ -7,10 +7,11 @@ Zero-dependency MIT toolkit and embeddable Web Component (`<weather-tomorrow-car
 * Compute **Magnus dew point**, **Wind Chill / Heat Index**, and practical dressing guidance.
 * Embed a lightweight, ad-free tomorrow forecast card on blogs, travel guides, and documentation sites using commercial-safe **MET Norway Locationforecast 2.0 (CC BY 4.0)** data.
 
-## Live Demo & Embed Builder
+## Quick Links
 
-* Interactive builder: https://sunnyprence1-ux.github.io/weather-tomorrow-widget/
-* Full 24-hour city forecasts & tools: https://weathertomorrow.me/
+* Live Tomorrow Weather Portal: https://weathertomorrow.me/
+* Embeddable CDN Script (jsDelivr): `https://cdn.jsdelivr.net/gh/sunnyprence1-ux/weather-tomorrow-widget@main/dist/weather-tomorrow-card.js`
+* Interactive Demo File in Repo: [`index.html`](./index.html)
 
 ## Quick HTML Embed (No Build Step)
 
